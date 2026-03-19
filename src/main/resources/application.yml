@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: JiuYuanReportKeyWordFilterSearch
+  datasource:
+    url: jdbc:dm://husanqian.cn:52366/SYSDBA?currentSchema=WEB_SEARCH_KEYWORD&socketTimeout=30000
+    username: SYSDBA
+    password: SHUjukujiuyuanadm2025
+    driver-class-name: dm.jdbc.driver.DmDriver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      validation-timeout: 5000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      keepalive-time: 300000
+      initialization-fail-timeout: -1
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+file:
+  upload-path: /Users/shunwang/Desktop/文档数据录入/file storage
+  upload-path-pdf: /Users/shunwang/Desktop/文档数据录入/file storage pdf
+
+preview:
+  soffice-path: /Applications/LibreOffice.app/Contents/MacOS/soffice
+
+logging:
+  file:
+    name: /Users/shunwang/Desktop/JiuYuanReportKeyWordFilterSearch/logs/app.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [traceId=%X{traceId}] - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [traceId=%X{traceId}] - %msg%n"
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
